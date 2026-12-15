@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Sentinel",
+  "version": "2.0.0",
+  "description": "Locally screens ChatGPT text prompts for common injection and secret patterns.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://chatgpt.com/*", "http://127.0.0.1:8765/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Prompt Sentinel" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

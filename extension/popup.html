@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prompt Sentinel</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>Prompt Sentinel</h1>
+  <p id="status" role="status">Connecting to Python service...</p>
+  <section>
+    <h2>Warnings: <span id="count">-</span></h2>
+    <p id="threshold"></p>
+  </section>
+  <section>
+    <h2>Check a prompt</h2>
+    <label for="sample">Enter text to check locally:</label>
+    <textarea id="sample" rows="3"></textarea>
+    <button id="check" type="button">Check</button>
+    <p id="result" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2>Activity</h2>
+    <p>Alerts and complaints are simulated; nothing is sent.</p>
+    <button id="refresh" type="button">Refresh</button>
+    <button id="export" type="button">Export JSON</button>
+    <div id="events"></div>
+  </section>
+  <p class="note">Pattern matching can miss risks. Attachments, voice and other websites are not checked.</p>
+</body>
+</html>
